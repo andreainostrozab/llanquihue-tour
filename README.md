@@ -5,22 +5,21 @@
 - **Carrera:** Analista Programador Computacional
 
 ## Descripción
-Programa en Java que lee información de guías turísticos desde `resources/guias.txt`, crea objetos `GuiaTuristico` con una dirección asociada, los almacena en un `ArrayList`, muestra el catálogo completo y permite filtrar por especialidad y ciudad.
+Programa en Java que representa servicios turísticos mediante una jerarquía de clases. La clase `ServicioTuristico` contiene los datos comunes, y las subclases `RutaGastronomica`, `PaseoLacustre` y `ExcursionCultural` agregan información específica. El programa crea dos instancias de cada tipo y muestra sus datos por consola.
 
 ## Estructura del proyecto
-- `src/model`: clases `GuiaTuristico` y `Direccion`
-- `src/service`: clase `GestorGuias`
-- `src/app`: clase `Main`
-- `resources`: archivo `guias.txt`
-- `README.md`: descripción e instrucciones del proyecto
+- `src/model`: clase base `ServicioTuristico` y sus subclases.
+- `src/data`: clase `GestorServicios`, que crea y muestra los servicios de prueba.
+- `src/ui`: clase `Main`, que inicia el programa.
+- `README.md`: descripción e instrucciones del proyecto.
 
 ## Cómo ejecutar la clase Main
 1. Abrir el proyecto en IntelliJ IDEA.
-2. Verificar que `resources/guias.txt` esté en la carpeta principal del proyecto.
-3. Ejecutar `Main.java`, dentro del paquete `app`, con el botón verde.
-
+2. Abrir `src/ui/Main.java`.
+3. Ejecutar el método `main` con el botón verde del IDE.
+4. 
 ---
 
 **Repositorio de GitHub:** https://github.com/andreainostrozab/llanquihue-tour
 
-**Fecha de entrega:** 22/11/2026
+**Fecha de entrega:** 30/11/2026

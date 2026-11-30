@@ -1,5 +1,0 @@
-18686301-1;Andrea Inostroza;+56911011012;Montaña;5;Padre Mayoral;303;Concepción
-12767483-2;Diego Artigas;+56945346675;Lago;8;Costanera;45;Valparaíso
-45732123-3;Fernanda Ruiz;+56972537183;Montaña;3;Los Notros;88;Llanquihue
-35767535-4;Matías Neto;+56984625734;Cultural;6;O'Higgins;210;Frutillar
-23445665-5;Valentina Díaz;+569867231954;Lago;4;Mirador;16;Puerto Varas
