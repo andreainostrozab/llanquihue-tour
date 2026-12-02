@@ -18,7 +18,6 @@ public class ExcursionCultural extends ServicioTuristico {
     public String getLugarHistorico() {
         return lugarHistorico;
     }
-
     public void setLugarHistorico(String lugarHistorico) {
         this.lugarHistorico = lugarHistorico;
     }
@@ -29,4 +28,12 @@ public class ExcursionCultural extends ServicioTuristico {
         return super.toString() +
                 " | Lugar histórico: " + lugarHistorico;
     }
+
+    //MOSTRAR INFORMACIÓN
+    @Override
+    public void mostrarInformacion() {
+        super.mostrarInformacion();
+        System.out.println(" | Tipo: Excursión Cultural | Lugar histórico: " + lugarHistorico);
+    }
+
 }

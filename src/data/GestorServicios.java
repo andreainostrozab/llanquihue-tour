@@ -1,34 +1,27 @@
 package data;
 
-import model.ExcursionCultural;
-import model.PaseoLacustre;
 import model.RutaGastronomica;
+import model.PaseoLacustre;
+import model.ExcursionCultural;
+import model.ServicioTuristico;
+import java.util.ArrayList;
+import java.util.List;
 
 public class GestorServicios {
-    public void mostrarServiciosPrueba() {
-        //OBJETOS RUTAS GASTRONOMICAS
-        RutaGastronomica ruta1 = new RutaGastronomica("Sabores de Lebu", 4, 5);
-        RutaGastronomica ruta2 = new RutaGastronomica("Ruta del completo", 3.5, 3);
+    //CREAR LISTA
+    public List<ServicioTuristico> crearServiciosPrueba() {
+        //COLECCIÓN POLIMÓRFICA
+        List<ServicioTuristico> listaServicios = new ArrayList<>();
 
-        //OBJETOS PASEO LACUSTRE
-        PaseoLacustre paseo1 = new PaseoLacustre("Paseo Lago Llanquihue", 3, "Catamarán");
-        PaseoLacustre paseo2 = new PaseoLacustre("Paseo Bahía Puerto Varas", 1.5, "Lancha");
+        //AGREGAR OBJETOS A LA COLECCIÓN
+        listaServicios.add(new RutaGastronomica("Sabores de Lebu", 4.0, 5));
+        listaServicios.add(new RutaGastronomica("Ruta del completo", 3.5, 3));
+        listaServicios.add(new PaseoLacustre("Paseo Lago Llanquihue", 3.0, "Catamarán"));
+        listaServicios.add(new PaseoLacustre("Paseo Bahía Puerto Varas", 1.5, "Lancha"));
+        listaServicios.add(new ExcursionCultural("Ruta Colonización Alemana", 4.0, "Museo Colonial Alemán"));
+        listaServicios.add(new ExcursionCultural("Recorrido Patrimonial Frutillar", 3.0, "Museo de Frutillar"));
 
-        //OBJETOS EXCURSION CULTURAL
-        ExcursionCultural excursion1 = new ExcursionCultural("Ruta Colonización Alemana", 4, "Museo Colonial Alemán");
-        ExcursionCultural excursion2 = new ExcursionCultural("Recorrido Patrimonial Frutillar", 3, "Museo de Frutillar");
-
-        //MENSAJES CONSOLA
-        System.out.println("\n--- RUTAS GASTRONÓMICAS ---");
-        System.out.println(ruta1);
-        System.out.println(ruta2);
-
-        System.out.println("\n--- PASEOS LACUSTRES ---");
-        System.out.println(paseo1);
-        System.out.println(paseo2);
-
-        System.out.println("\n--- EXCURSIONES CULTURALES ---");
-        System.out.println(excursion1);
-        System.out.println(excursion2);
+        //DEVOLVER LA LISTA AL MAIN
+        return listaServicios;
     }
 }

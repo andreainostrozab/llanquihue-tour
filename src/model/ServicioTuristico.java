@@ -40,4 +40,11 @@ public class ServicioTuristico {
                 "Nombre: " + nombre +
                 " | Duración en horas: " + duracionHoras;
     }
+
+    //MOSTRAR INFORMACIÓN COMÚN
+    public void mostrarInformacion() {
+        System.out.print("Servicio Turístico | Nombre: " + nombre
+                + " | Duración: " + duracionHoras + " horas");
+    }
+
 }
