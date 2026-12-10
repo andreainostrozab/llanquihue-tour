@@ -5,21 +5,24 @@
 - **Carrera:** Analista Programador Computacional
 
 ## Descripción
-Programa en Java que almacena distintos tipos de servicios turísticos en una colección `List<ServicioTuristico>`. La clase `GestorServicios` crea y devuelve la colección, `Main` la recorre con `for-each` y muestra la información mediante `mostrarInformacion()`, sobrescrito en cada subclase para mostrar sus datos específicos mediante polimorfismo.
+Aplicación Java para registrar guías turísticos, vehículos y colaboradores externos. Las clases `GuiaTuristico`, `Vehiculo` y `ColaboradorExterno` heredan de `RecursoAgencia` e implementan la interfaz `Registrable`, que exige definir el método `mostrarResumen()`. `GestorEntidades` almacena estas entidades en una colección `ArrayList<Registrable>`, la recorre y utiliza `instanceof` para contar cada tipo y generar un resumen. La interfaz gráfica, creada con `JOptionPane`, permite ingresar entidades y visualizar el resumen.
 
 ## Estructura del proyecto
-- `src/model`: clase base `ServicioTuristico` y sus subclases.
-- `src/data`: clase `GestorServicios`, que crea y devuelve la colección polimórfica de servicios turísticos.
-- `src/ui`: clase `Main`, que recibe la colección, la recorre y muestra los servicios. Inicia el programa.
+- `src/model`: interfaz `Registrable`, clase base `RecursoAgencia` y las clases `GuiaTuristico`, `Vehiculo` y `ColaboradorExterno`. Clase base `ServicioTuristico` y sus subclases `RutaGastronomica`, `PaseoLacustre` y `ExcursionCultural`.
+- `src/data`: clases `GestorEntidades` y `GestorServicios`.
+- `src/ui`: clase `Main`, que permite registrar entidades y mostrar el resumen mediante ventanas.
 - `README.md`: descripción e instrucciones del proyecto.
 
 ## Cómo ejecutar la clase Main
 1. Abrir el proyecto en IntelliJ IDEA.
 2. Abrir `src/ui/Main.java`.
 3. Ejecutar el método `main` con el botón verde del IDE.
+4. En el menú, elegir una entidad para registrar y completar los datos solicitados.
+5. Seleccionar Mostrar resumen para ver los registros y los totales. 
+6. Elegir Salir para cerrar el programa.
 
 ---
 
 **Repositorio de GitHub:** https://github.com/andreainostrozab/llanquihue-tour
 
-**Fecha de entrega:** 07/12/2026
+**Fecha de entrega:** 12/12/2026
