@@ -1,4 +1,5 @@
 package model;
+import util.IdInvalidoException;
 
 /**
  * Clase base para las entidades de la agencia.
@@ -16,6 +17,10 @@ public abstract class RecursoAgencia {
 
     //CONSTRUCTOR CON PARÁMETROS
     public RecursoAgencia(String id, String nombre) {
+        if (id == null || id.isBlank()) {
+            throw new IdInvalidoException("El ID no puede estar vacío.");
+        }
+
         this.id = id;
         this.nombre = nombre;
     }
@@ -26,6 +31,10 @@ public abstract class RecursoAgencia {
     }
 
     public void setId(String id) {
+        if (id == null || id.isBlank()) {
+            throw new IdInvalidoException("El ID no puede estar vacío.");
+        }
+
         this.id = id;
     }
 
@@ -35,6 +44,12 @@ public abstract class RecursoAgencia {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
+    }
+
+    //TO STRING
+    @Override
+    public String toString() {
+        return "ID: " + id + " | Nombre: " + nombre;
     }
 
 }

@@ -37,4 +37,10 @@ public class ColaboradorExterno extends RecursoAgencia implements Registrable {
                 + " | Servicio prestado: " + servicioPrestado;
     }
 
+    //TO STRING
+    @Override
+    public String toString() {
+        return super.toString()
+                + " | Servicio prestado: " + servicioPrestado;
+    }
 }

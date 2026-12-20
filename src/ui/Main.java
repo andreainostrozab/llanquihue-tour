@@ -5,6 +5,8 @@ import javax.swing.JOptionPane;
 import model.ColaboradorExterno;
 import model.GuiaTuristico;
 import model.Vehiculo;
+import model.Direccion;
+import util.IdInvalidoException;
 
 /**
  * Ejecución del programa.
@@ -13,6 +15,10 @@ import model.Vehiculo;
 public class Main {
     public static void main(String[] args) {
         GestorEntidades gestor = new GestorEntidades();
+
+        // CARGAR REGISTROS INICIALES DESDE EL ARCHIVO
+        gestor.cargarEntidadesDesdeTxt("resources/entidades.txt");
+
         boolean salir = false;
 
         while (!salir) {
@@ -23,12 +29,13 @@ public class Main {
                             + "2. Registrar vehículo\n"
                             + "3. Registrar colaborador externo\n"
                             + "4. Mostrar resumen\n"
-                            + "5. Salir",
+                            + "5. Buscar guía por especialidad\n"
+                            + "6. Salir",
                     "Sistema Llanquihue Tour",
                     JOptionPane.QUESTION_MESSAGE
             );
 
-            if (opcion == null || opcion.equals("5")) {
+            if (opcion == null || opcion.equals("6")) {
                 salir = true;
             } else if (opcion.equals("1")) {
                 registrarGuia(gestor);
@@ -43,15 +50,22 @@ public class Main {
                         "Resumen de entidades",
                         JOptionPane.INFORMATION_MESSAGE
                 );
+            } else if (opcion.trim().equals("5")) {
+                buscarGuiaPorEspecialidad(gestor);
             } else {
                 JOptionPane.showMessageDialog(null, "Opción no válida.");
             }
         }
     }
 
+    //MÉTODO PARA REGISTRAR GUÍAS
     private static void registrarGuia(GestorEntidades gestor) {
         String id = JOptionPane.showInputDialog("ID del guía:");
         if (id == null) return;
+        if (id.isBlank()) {
+            JOptionPane.showMessageDialog(null, "El ID no puede estar vacío.");
+            return;
+        }
 
         String nombre = JOptionPane.showInputDialog("Nombre del guía:");
         if (nombre == null) return;
@@ -59,8 +73,31 @@ public class Main {
         String especialidad = JOptionPane.showInputDialog("Especialidad del guía:");
         if (especialidad == null) return;
 
-        gestor.agregarEntidad(new GuiaTuristico(id, nombre, especialidad));
-        JOptionPane.showMessageDialog(null, "Guía registrado correctamente.");
+        String calle = JOptionPane.showInputDialog("Calle del guía:");
+        if (calle == null) return;
+
+        String numeroTexto = JOptionPane.showInputDialog("Número de la dirección:");
+        if (numeroTexto == null) return;
+
+        String ciudad = JOptionPane.showInputDialog("Ciudad:");
+        if (ciudad == null) return;
+
+        try {
+            int numero = Integer.parseInt(numeroTexto.trim());
+            Direccion direccion = new Direccion(calle, numero, ciudad);
+
+            GuiaTuristico guia =
+                    new GuiaTuristico(id, nombre, especialidad, direccion);
+            gestor.agregarEntidad(guia);
+
+            JOptionPane.showMessageDialog(null, "Guía registrado correctamente.");
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(
+                    null, "El número de dirección debe ser un número.");
+
+        } catch (IdInvalidoException e) {
+        JOptionPane.showMessageDialog(null, e.getMessage());
+        }
     }
 
     // MÉTODO PARA REGISTRAR UN VEHÍCULO
@@ -68,6 +105,10 @@ public class Main {
         // SOLICITAR LOS DATOS DEL VEHÍCULO
         String id = JOptionPane.showInputDialog("ID del vehículo:");
         if (id == null) return;
+        if (id.isBlank()) {
+            JOptionPane.showMessageDialog(null, "El ID no puede estar vacío.");
+            return;
+        }
 
         String nombre = JOptionPane.showInputDialog("Modelo o nombre del vehículo:");
         if (nombre == null) return;
@@ -87,6 +128,8 @@ public class Main {
         } catch (NumberFormatException e) {
             // AVISAR SI LA CAPACIDAD NO ES UN NÚMERO
             JOptionPane.showMessageDialog(null, "La capacidad debe ser un número.");
+        } catch (IdInvalidoException e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
         }
     }
 
@@ -95,6 +138,10 @@ public class Main {
         // SOLICITAR LOS DATOS DEL COLABORADOR
         String id = JOptionPane.showInputDialog("ID del colaborador:");
         if (id == null) return;
+        if (id.isBlank()) {
+            JOptionPane.showMessageDialog(null, "El ID no puede estar vacío.");
+            return;
+        }
 
         String nombre = JOptionPane.showInputDialog("Nombre del colaborador:");
         if (nombre == null) return;
@@ -104,12 +151,37 @@ public class Main {
         if (servicioPrestado == null) return;
 
         // CREAR Y AGREGAR EL COLABORADOR
-        ColaboradorExterno colaborador =
-                new ColaboradorExterno(id, nombre, servicioPrestado);
-        gestor.agregarEntidad(colaborador);
+        try {
+            ColaboradorExterno colaborador =
+                    new ColaboradorExterno(id, nombre, servicioPrestado);
+            gestor.agregarEntidad(colaborador);
 
-        JOptionPane.showMessageDialog(
-                null, "Colaborador externo registrado correctamente.");
+            JOptionPane.showMessageDialog(
+                    null, "Colaborador externo registrado correctamente.");
+        } catch (IdInvalidoException e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+        }
+    }
+
+    // BUSCAR GUÍAS POR ESPECIALIDAD
+    private static void buscarGuiaPorEspecialidad(GestorEntidades gestor) {
+        String especialidad = JOptionPane.showInputDialog("Especialidad que buscas:");
+        if (especialidad == null) return;
+
+        var guias = gestor.buscarGuiasPorEspecialidad(especialidad.trim());
+
+        if (guias.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "No se encontraron guías con esa especialidad.");
+            return;
+        }
+
+        StringBuilder mensaje = new StringBuilder("Guías encontradas:\n\n");
+
+        for (GuiaTuristico guia : guias) {
+            mensaje.append(guia.mostrarResumen()).append("\n\n");
+        }
+
+        JOptionPane.showMessageDialog(null, mensaje.toString());
     }
 
 }

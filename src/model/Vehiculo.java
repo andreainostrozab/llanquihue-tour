@@ -48,4 +48,11 @@ public class Vehiculo extends RecursoAgencia implements Registrable {
                 + " | Capacidad: " + capacidad + " pasajeros";
     }
 
+    //TO STRING
+    @Override
+    public String toString() {
+        return super.toString()
+                + " | Patente: " + patente
+                + " | Capacidad: " + capacidad + "pasajeros" ;
+    }
 }

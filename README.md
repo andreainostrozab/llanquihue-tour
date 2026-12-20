@@ -5,24 +5,32 @@
 - **Carrera:** Analista Programador Computacional
 
 ## Descripción
-Aplicación Java para registrar guías turísticos, vehículos y colaboradores externos. Las clases `GuiaTuristico`, `Vehiculo` y `ColaboradorExterno` heredan de `RecursoAgencia` e implementan la interfaz `Registrable`, que exige definir el método `mostrarResumen()`. `GestorEntidades` almacena estas entidades en una colección `ArrayList<Registrable>`, la recorre y utiliza `instanceof` para contar cada tipo y generar un resumen. La interfaz gráfica, creada con `JOptionPane`, permite ingresar entidades y visualizar el resumen.
+
+Aplicación Java para gestionar guías turísticos, vehículos y colaboradores externos de Llanquihue Tour. Las entidades comparten la clase base `RecursoAgencia` y la interfaz `Registrable`. `GestorEntidades` carga registros desde `resources/entidades.txt`, los almacena en una lista y permite mostrar un resumen y buscar guías por especialidad. Cada guía contiene un objeto `Direccion`, aplicando composición. El sistema también valida que el ID no esté vacío mediante `IdInvalidoException`.
+
 
 ## Estructura del proyecto
-- `src/model`: interfaz `Registrable`, clase base `RecursoAgencia` y las clases `GuiaTuristico`, `Vehiculo` y `ColaboradorExterno`. Clase base `ServicioTuristico` y sus subclases `RutaGastronomica`, `PaseoLacustre` y `ExcursionCultural`.
-- `src/data`: clases `GestorEntidades` y `GestorServicios`.
-- `src/ui`: clase `Main`, que permite registrar entidades y mostrar el resumen mediante ventanas.
-- `README.md`: descripción e instrucciones del proyecto.
+
+- `src/model`: interfaz `Registrable`, clase base `RecursoAgencia`, clases `GuiaTuristico`, `Vehiculo`, `ColaboradorExterno` y `Direccion`.
+- `src/data`: clase `GestorEntidades`, que carga y administra las entidades.
+- `src/ui`: clase `Main`, que presenta las opciones del programa mediante ventanas.
+- `src/util`: excepción personalizada `IdInvalidoException`.
+- `resources/entidades.txt`: registros iniciales de guías, vehículos y colaboradores.
+
+El proyecto conserva además clases de ejercicios anteriores sobre servicios turísticos.
 
 ## Cómo ejecutar la clase Main
 1. Abrir el proyecto en IntelliJ IDEA.
 2. Abrir `src/ui/Main.java`.
 3. Ejecutar el método `main` con el botón verde del IDE.
-4. En el menú, elegir una entidad para registrar y completar los datos solicitados.
-5. Seleccionar Mostrar resumen para ver los registros y los totales. 
-6. Elegir Salir para cerrar el programa.
+4. Usar el menú para registrar entidades, mostrar el resumen o buscar guías por especialidad.
+5. Elegir Salir para cerrar el programa.
 
 ---
 
-**Repositorio de GitHub:** https://github.com/andreainostrozab/llanquihue-tour
+**Repositorio de GitHub:**
+```bash
+https://github.com/andreainostrozab/llanquihue-tour
+```
 
-**Fecha de entrega:** 12/12/2026
+**Fecha de entrega:** 20/12/2026

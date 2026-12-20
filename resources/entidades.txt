@@ -1,0 +1,6 @@
+GUIA;G-001;Daniel Zarabia;Montaña;Av. Costanera;120;Llanquihue
+GUIA;G-002;Matías Cruz;Cultural;Los Lirios;45;Frutillar
+VEHICULO;V-001;Minibús turístico;ABCD12;12
+VEHICULO;V-002;Van lacustre;EFGH34;8
+COLABORADOR;C-001;Hotel Lago;Alojamiento
+COLABORADOR;C-002;Operador Sur;Transporte
